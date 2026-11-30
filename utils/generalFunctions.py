@@ -1,8 +1,16 @@
 from pathlib import Path
 import math
 
+import os
+import sys
+
+
 #log feature
 logPath = Path(__file__).resolve().parent / "log.txt"
+
+def renameTerminal(title):
+    sys.stdout.write(f"\033]0;{title}\007")
+    sys.stdout.flush()
 
 def returnKeybinds(keybinds, upFunc = None, downFunc = None, leftFunc = None, rightFunc = None, enterFunc = None, anyFunc = None):
     trueKeybinds = {}

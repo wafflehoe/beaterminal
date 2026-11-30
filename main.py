@@ -3,8 +3,6 @@ from pathlib import Path
 import json
 
 # main menu stuff
-import time
-import math
 from datetime import datetime
 import random
 

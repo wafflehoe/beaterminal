@@ -1,26 +1,17 @@
 import curses
 
-import pywinctl as pw
-import sys
-import subprocess
-
-from utils.generalFunctions import print
-
-currentWindows = []
+from utils.generalFunctions import print, renameTerminal
 
 def main(stdscr: "curses.window", height, width, keybinds, currentSong):
-    print("currentSong")
+    print(currentSong)
+    songFolder = currentSong[0]
+    songName = currentSong[1]
+    songEntryFile = currentSong[2]
+    songSong = currentSong[3]
+    renameTerminal(songName)
     while True:
         stdscr.erase()
         stdscr.refresh()
         pass
 
-def createTerminalWindow(code):
-    if sys.platform == "win32":
-        currentWindows.append(
-            subprocess.Popen(
-                [sys.executable, str(code)],
-                creationflags=subprocess.CREATE_NEW_CONSOLE
-            )
-        )
 
