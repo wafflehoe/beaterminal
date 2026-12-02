@@ -9,10 +9,10 @@ import sys
 logPath = Path(__file__).resolve().parent / "log.txt"
 
 def renameTerminal(title):
-    sys.stdout.write(f"\033]0;{title}\007")
-    sys.stdout.flush()
+    os.write(1, f"\033]0;{title}\007".encode())
+    
 
-def returnKeybinds(keybinds, upFunc = None, downFunc = None, leftFunc = None, rightFunc = None, enterFunc = None, anyFunc = None):
+def returnKeybinds(keybinds, upFunc = None, downFunc = None, leftFunc = None, rightFunc = None, enterFunc = None, anyFunc = None, pauseFunc = None):
     trueKeybinds = {}
     actions = {
       "up": upFunc,
@@ -46,3 +46,6 @@ def centerText(text, width, percentage) -> int:
 def init():
     with open(logPath, "w") as file:
         file.write("")
+
+def getConfig():
+    pass

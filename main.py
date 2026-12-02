@@ -9,7 +9,7 @@ import random
 #other modules for menus
 import utils.songPicker
 import utils.songHandler
-from utils.generalFunctions import print, centerText, returnKeybinds, init
+from utils.generalFunctions import print, centerText, returnKeybinds, init, renameTerminal
 
 location = "mainMenu"
 
@@ -24,21 +24,17 @@ def getKeybinds():
 
     return jsonified["keybinds"]
 
-
-
-
-
-
-
-
 def mainMenu(stdscr: "curses.window", height, width, keybinds):
+
     # minecraft like text for the menu uptop
     splashTextEndings = [
         "the worst rhythm game ever",
         "the only game to actively steal your soul",
         "why did i make this",
+        "the first game to not get hyper-chroma at all",
         "sorry my bedtime's " + str(datetime.now().hour % 12) + "PM zZZ",
-        f"XxxausYhwher {"red sus"} JiwjnnnXCiXxxausIn"
+        f"XxxausYhwher {"red sus"} JiwjnnnXCiXxxausIn",
+        "According to the laws of physics, a bee should not be ab"
     ]
     randomNumber = random.randint(0, len(splashTextEndings) - 1)
     splashText = f"beaterminal: {splashTextEndings[randomNumber]}"
@@ -136,7 +132,7 @@ def mainMenu(stdscr: "curses.window", height, width, keybinds):
         #actual options
         stdscr.addstr(0, centerText(splashText, width, 1/2), splashText, curses.A_BOLD)
         stdscr.addstr(int(height/2), centerText(options[page][0], width, 1/4), options[page][0])
-        stdscr.addstr(int(height/2), centerText(options[page][1], width, 2/4), options[page][1])
+        stdscr.addstr(int(height/2), centerText(options[page][1], width, 2/4), options[page][1], curses.color_pair(1))
         stdscr.addstr(int(height/2), centerText(options[page][2], width, 3/4), options[page][2])    
         # cursor
         stdscr.addch(int(height/2), centerText(options[page][optionChosen], width, (optionChosen + 1)/4) - 1, ">")
@@ -160,15 +156,23 @@ def mainMenu(stdscr: "curses.window", height, width, keybinds):
 chosenSong = ([])
 
 
-def main(stdscr: 'curses.window'):   
+def main(stdscr: 'curses.window'):
     keybinds = getKeybinds()
-    stdscr.clear() 
+    stdscr.clear()
+
+    curses.initscr()
+    curses.curs_set(0)
+    
+    curses.start_color()
+    curses.use_default_colors()
+    curses.init_pair(1, curses.COLOR_GREEN, -1)
+
+    stdscr.nodelay(True)
+    stdscr.keypad(True)
     while True:
 
-        curses.initscr()
-        curses.curs_set(0)
-        stdscr.nodelay(True)
-        stdscr.keypad(True)
+        
+
 
         global location
         global chosenSong
@@ -185,5 +189,6 @@ def main(stdscr: 'curses.window'):
             
 
 if __name__ == "__main__":
+    renameTerminal("hai")
     init()
     curses.wrapper(main)
