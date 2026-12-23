@@ -14,7 +14,9 @@ def loadSong(folder: Path):
     name = dictionary['songDetails']['name']
     mainFile = folder.resolve() / dictionary['map']['entryFile']
     song = folder.resolve() / dictionary['songDetails']['songFile']
-    loadedSongs.append([folder, name, mainFile, song])
+    # bpm = dictionary["songDetails"]['BPM']
+    # timeSignature = dictionary["songDetails"]["TimeSignature"]
+    loadedSongs.append([folder, name, mainFile, song, bpm, timeSignature])
     return True
 
 menu = "songSelect"

@@ -13,7 +13,7 @@ import time
 
 device = miniaudio.PlaybackDevice()
 
-currentBeats: list[int] = []
+currentBeats: list[list[str]] = []
 songStartTime = 0
 
 
@@ -32,9 +32,10 @@ def main(stdscr: "curses.window", height, width, keybinds, currentSong):
         songName = currentSong[1]
         songEntryFile = currentSong[2]
         songSong = currentSong[3]
+        # songBPM = currentSong[4]
+        # songTimeSignature = currentSong[5]
         renameTerminal(songName)
         initiateSong(songSong, songEntryFile)
-        songStartTime = time.time_ns() // 1_000_000
         while True:
             stdscr.erase()
             stdscr.refresh()
@@ -46,10 +47,17 @@ def main(stdscr: "curses.window", height, width, keybinds, currentSong):
 
 def loadBeats(beatList):
     global currentBeats
-    currentBeats = list(set(beatList))
-
-    lastBeat = 0
-        
+    currentBeats = beatList
+    for action in currentBeats:
+        match action[0]:
+            case "BPM":
+                pass
+            case "TimeSignature":
+                if action[2] % 2:
+                    print("The denominator has to be a multiple of 2.")
+                pass
+            case "Beat":
+                pass
     pass
 
 def test():

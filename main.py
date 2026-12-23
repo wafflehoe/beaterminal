@@ -1,6 +1,7 @@
 import curses
 from pathlib import Path
 import json
+import miniaudio #type: ignore
 
 # main menu stuff
 from datetime import datetime
@@ -12,6 +13,12 @@ import utils.songHandler
 from utils.generalFunctions import print, centerText, returnKeybinds, init, renameTerminal
 
 location = "mainMenu"
+device = miniaudio.PlaybackDevice()
+
+# currently none of these are original songs and will not be pushed to the github so this won't work lmaooooo
+menuMusic = [
+    
+]
 
 #config (options)
 optionsPath = Path(__file__).resolve().parent / "config" / "basicConfig.json"
@@ -157,12 +164,15 @@ chosenSong = ([])
 
 
 def main(stdscr: 'curses.window'):
+    stream = miniaudio.stream_file(str())
+    device.start(stream)
+
     keybinds = getKeybinds()
     stdscr.clear()
 
     curses.initscr()
     curses.curs_set(0)
-    
+
     curses.start_color()
     curses.use_default_colors()
     curses.init_pair(1, curses.COLOR_GREEN, -1)
@@ -182,9 +192,7 @@ def main(stdscr: 'curses.window'):
                 mainMenu(stdscr, height, width, keybinds)
             case "songSelect":
                 location, chosenSong = utils.songPicker.main(stdscr, height, width, keybinds)
-                print(chosenSong)
             case "songLoader":
-                print("sacrifice")
                 utils.songHandler.main(stdscr, height, width, keybinds, chosenSong)
             
 
